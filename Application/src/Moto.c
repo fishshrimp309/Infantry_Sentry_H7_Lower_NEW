@@ -155,7 +155,6 @@ void Task_CANMotors_Callback()
 //		{
 //		 	PID_SingleCalc(&chassis.M3508[i].speedPID,chassis.M3508[i].targetSpeed,chassis.M3508[i].speed);
 //		}
-	
 		PowerCtrl();
 	    USER_CAN_SetMotorCurrent(&hfdcan1, 0x200, chassis.M3508[0].speedPID.output,chassis.M3508[1].speedPID.output,chassis.M3508[2].speedPID.output,chassis.M3508[3].speedPID.output);
 		USER_CAN_SendCapData(&hfdcan2,0x1aa,1,(int16_t)JUDGE_GetPowerBuffer(),(int16_t)JUDGE_GetChassisPowerLimit(),cap.targetI);

@@ -1,4 +1,5 @@
 #include "USER_B2B.h"
+#include "Judge.h"
 #include "usart.h"
 #include "cmsis_os.h"
 #include "UserFreertos.h"
@@ -13,7 +14,7 @@
 extern DMA_HandleTypeDef hdma_usart2_rx;
 uint8_t rs485_isvalid = 0;
 uint8_t vision_mode;  //自瞄模式
-uint8_t visionFindcheck;  //自瞄是否锁定
+uint8_t visionFindcheck;  //自瞄是否锁定`1
 uint8_t chassis_rotate_mode;  //底盘模式
 int16_t fricMotor_left_speed;  //Ħ����ת��
 uint8_t trigger_block;   //�����Ƿ�����
@@ -64,6 +65,7 @@ void B2B_ParseUsart()
 		trigger_reverse = usart2RxBuf[23];
 		trigger_block = usart2RxBuf[24];
 		gimbal_fold = usart2RxBuf[27];
+		USER_SentryCmd.sentry_mode = usart2RxBuf[28];
 		STOPFLAG = usart2RxBuf[62];
 		
 

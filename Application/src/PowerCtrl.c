@@ -1,4 +1,5 @@
 #include "PowerCtrl.h"
+#include "USER_Detcet.h"
 #include "main.h"
 #include "arm_math.h"
 #include "math.h"
@@ -26,7 +27,7 @@ void PowerInit3508()
 	whell_power.transVector[1][1] = 2.5e-15;   // Torque
 	whell_power.transVector[2][2] = 0.000025;  // constant
 	whell_power.moto_type = 3508;
-	whell_power.UserPowerLimit = 60;	//120
+	whell_power.UserPowerLimit = 100;	//120
 }
 
 void PowerCtralInit()
@@ -172,5 +173,16 @@ void WhellPowerCtral()
 
 void PowerCtrl()
 {
+	if(detectList[DeviceID_Judge].isLost == 1)//没有裁判系统时哨兵测试代码,可以删除
+	{
+		if(USER_SentryCmd.sentry_mode == 1)
+			whell_power.UserPowerLimit = 50;
+		else if(USER_SentryCmd.sentry_mode == 2)
+			whell_power.UserPowerLimit = 50;
+		else if(USER_SentryCmd.sentry_mode == 3)
+			whell_power.UserPowerLimit = 150;
+	}
+
 	WhellPowerCtral();
 }
+
